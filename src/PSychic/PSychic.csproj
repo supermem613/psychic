@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Authors>Marcus Markiewicz</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management.Automation" Version="7.7.1" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="11.0.1" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Wasmtime" Version="50.0.1" />
+    <InternalsVisibleTo Include="PSychic.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="PSychic.psd1;PSychic.psm1" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\..\guest\target\wasm32-unknown-unknown\release\psychic_guest.wasm" LogicalName="PSychic.wasm" />
+  </ItemGroup>
+
+  <Target Name="BuildGuest" BeforeTargets="PrepareForBuild">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)\..\..\guest"
+          Command="cargo build --locked --release --target wasm32-unknown-unknown --quiet" />
+  </Target>
+
+</Project>

@@ -1,0 +1,20 @@
+[package]
+name = "psychic_guest"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+strip = true
+panic = "abort"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+csv = "1"
+quick-xml = "0.38"
+yaml-rust2 = { version = "0.10", default-features = false }
