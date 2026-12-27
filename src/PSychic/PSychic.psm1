@@ -1,6 +1,7 @@
 using namespace System.Management.Automation.Host
 
-if ($ExecutionContext.SessionState.InvokeCommand.GetCommand('PSConsoleHostReadLine', 'Alias')) {
+# Looking up an absent alias must not auto-import PSReadLine over the current reader.
+if ((Get-Command -CommandType Alias -ListImported).Name -contains 'PSConsoleHostReadLine') {
     throw 'An existing PSConsoleHostReadLine alias owns the prompt. Use a clean tab.'
 }
 

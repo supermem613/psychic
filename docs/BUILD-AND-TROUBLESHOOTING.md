@@ -116,14 +116,16 @@ From the repository root, use the same SDK as the build. Windows tests include
 live local providers and NTFS junction fixtures. The Rust tests run on the host.
 
 ```powershell
-dotnet test .\tests\PSychic.Tests\PSychic.Tests.csproj -c Release -e PSExecutionPolicyPreference=RemoteSigned
+dotnet test .\tests\PSychic.Tests\PSychic.Tests.csproj -c Release -e PSExecutionPolicyPreference=RemoteSigned -e "PSModulePath=$PSHOME\Modules"
 cargo test --manifest-path .\guest\Cargo.toml --locked
 cargo fmt --manifest-path .\guest\Cargo.toml --check
 cargo clippy --manifest-path .\guest\Cargo.toml --locked --all-targets -- -D warnings
 ```
 
-The test host imports the locally built script module. The `-e` option matches the
-Windows packaging job without changing the machine or account execution policy.
+The test host imports the locally built script module. The `-e` options let it
+load local scripts and discover the bundled PSReadLine without changing your
+machine or account settings. Reader restoration tests need PSReadLine on the
+module search path to detect accidental imports.
 
 Prompt tests simulate terminal cells. To check your actual terminal, repeat the
 [Quick Start](../README.md#quick-start) at the bottom of the window and confirm that
