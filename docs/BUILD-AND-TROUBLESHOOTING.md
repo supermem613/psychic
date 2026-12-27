@@ -116,11 +116,14 @@ From the repository root, use the same SDK as the build. Windows tests include
 live local providers and NTFS junction fixtures. The Rust tests run on the host.
 
 ```powershell
-dotnet test .\tests\PSychic.Tests\PSychic.Tests.csproj -c Release
+dotnet test .\tests\PSychic.Tests\PSychic.Tests.csproj -c Release -e PSExecutionPolicyPreference=RemoteSigned
 cargo test --manifest-path .\guest\Cargo.toml --locked
 cargo fmt --manifest-path .\guest\Cargo.toml --check
 cargo clippy --manifest-path .\guest\Cargo.toml --locked --all-targets -- -D warnings
 ```
+
+The test host imports the locally built script module. The `-e` option matches the
+Windows packaging job without changing the machine or account execution policy.
 
 Prompt tests simulate terminal cells. To check your actual terminal, repeat the
 [Quick Start](../README.md#quick-start) at the bottom of the window and confirm that
