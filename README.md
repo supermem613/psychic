@@ -3,7 +3,7 @@
 PSychic previews local files and PowerShell results **as you type** in Windows Terminal.
 It reads the command line without running it. You keep your font, prompt, and PSReadLine key bindings.
 
-For example, type `gc .\LIC` in this repository. PSychic suggests `LICENSE` in yellow.
+For example, type `gc .\LIC` in a folder with a `LICENSE` file. PSychic suggests `LICENSE` in yellow.
 Finish the file name and the suggestion changes to the contents of the file:
 
 ```text
@@ -19,35 +19,41 @@ The numbered rows are a temporary preview. **Ctrl+C** cancels the line.
 ## Quick Start
 
 Use an interactive **PowerShell 7.7.1 x64** tab in Windows Terminal on Windows.
-The tested setup uses PSReadLine 2.4.5. Build from source with the **.NET 11 SDK**
-and **Rust** with Cargo and rustup. See [Build and troubleshooting](docs/BUILD-AND-TROUBLESHOOTING.md)
-for tool checks and the local SDK option.
+The tested setup uses PSReadLine 2.4.5. Windows PowerShell 5.1 is not supported.
+You do not need a checkout, Rust, or the .NET SDK.
 
-1. Clone the repository. If you already have a checkout, start in its root directory.
-
-   ```powershell
-   git clone https://github.com/supermem613/psychic.git
-   Set-Location .\psychic
-   ```
-
-2. Add the WebAssembly target once, then build the module. The build runs Cargo automatically.
+1. Install [PSychic from the PowerShell Gallery](https://www.powershellgallery.com/packages/PSychic)
+   once for your account.
 
    ```powershell
-   rustup target add wasm32-unknown-unknown
-   dotnet build .\src\PSychic\PSychic.csproj -c Release
+   Install-PSResource PSychic -Repository PSGallery -Scope CurrentUser
    ```
 
-3. Load PSychic in this tab. Import the **built** manifest, not the one next to the source files.
+2. Turn previews on in this tab.
 
    ```powershell
-   Import-Module .\src\PSychic\bin\Release\net11.0\PSychic.psd1
+   Import-Module PSychic
    ```
 
-4. Type `gc .\LICENSE -Head 3` and pause **before pressing Enter**. Look for the numbered
-   lines above or below the prompt. Press **Ctrl+C** to clear them.
+3. Type `ps pwsh` and pause **before pressing Enter**. Look for the PowerShell
+   processes above or below the prompt. Press **Ctrl+C** to clear the preview.
 
-To turn previews off, run `Remove-Module PSychic` or close the tab.
-These steps do not edit your PowerShell profile. In a new tab, repeat step 3 from the repository root.
+Previews can show actual file contents and command history. See [Safety and limits](docs/SAFETY-AND-LIMITS.md)
+before sharing your screen. `Remove-Module PSychic` turns previews off in this tab.
+
+## New tabs, updates, and removal
+
+Installation does not edit your profile. To enable previews in new interactive tabs,
+add `Import-Module PSychic` to `$PROFILE` after PSReadLine loads. If another module
+owns the `PSConsoleHostReadLine` alias, use a clean tab instead.
+
+Close tabs that loaded PSychic before changing versions. In a new `pwsh -NoProfile`
+session, run `Update-PSResource PSychic -Repository PSGallery -Scope CurrentUser`
+to update. Open a new tab to use the update. To use an older installed version,
+start without a profile and run `Import-Module PSychic -RequiredVersion 0.1.0`.
+
+To uninstall, remove the profile line, close tabs that loaded the module, and run
+`Uninstall-PSResource PSychic -Scope CurrentUser` in a fresh tab.
 
 ## Try it
 

@@ -2,7 +2,14 @@
 
 [Quick Start](../README.md#quick-start) | [Command reference](SUPPORTED-COMMANDS.md) | [Safety and limits](SAFETY-AND-LIMITS.md)
 
-## Check the tools
+## Check the installed module
+
+After the [Quick Start](../README.md#quick-start), run `Get-Module PSychic` and
+`(Get-Command PSConsoleHostReadLine).ResolvedCommand.Name`. Expect `PSychic`
+and `Read-PSychicLine`. If nothing appears as you type, see [No preview](#no-preview).
+The SDK and Rust requirements below apply only to contributors.
+
+## Check the build tools
 
 Use an interactive PowerShell tab in Windows Terminal. Run these checks from the
 repository root. The table lists the tested setup, not a compatibility guarantee
@@ -27,6 +34,13 @@ Visual Studio Build Tools. The first build needs access to the NuGet and Cargo
 dependencies unless they are already cached.
 
 ## Build and load
+
+For a source build, start in the repository root. To get a new checkout:
+
+```powershell
+git clone https://github.com/supermem613/psychic.git
+Set-Location .\psychic
+```
 
 ```powershell
 rustup target add wasm32-unknown-unknown
@@ -66,8 +80,8 @@ Run `Remove-Module PSychic` to remove the reader alias in this tab. Check that
 assemblies after the module unloads. Close tabs that loaded this build before
 replacing its binaries. Use a new tab to load the rebuilt version.
 
-The Quick Start does not copy files into a module search directory or modify your
-profile. No package uninstall is required.
+Importing the build by path does not install a package. For Gallery installations,
+see [updates and removal](../README.md#new-tabs-updates-and-removal).
 
 ## No preview
 

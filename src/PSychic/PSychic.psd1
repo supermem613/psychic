@@ -11,4 +11,11 @@
     CmdletsToExport = @()
     VariablesToExport = @()
     AliasesToExport = @('PSConsoleHostReadLine')
+    PrivateData = @{
+        PSData = @{
+            Tags = @('Windows', 'PSEdition_Core', 'PSReadLine', 'Preview')
+            ProjectUri = 'https://github.com/supermem613/psychic'
+            LicenseUri = 'https://github.com/supermem613/psychic/blob/main/LICENSE'
+        }
+    }
 }
