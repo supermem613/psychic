@@ -34,7 +34,7 @@ Add-Content $notices $license
 $metadata = cargo metadata --locked --manifest-path "$root\guest\Cargo.toml" --format-version 1 --filter-platform wasm32-unknown-unknown |
     ConvertFrom-Json
 foreach ($crate in $metadata.packages | Where-Object source | Sort-Object name, version) {
-    $licenses = Get-ChildItem (Split-Path $crate.manifest_path) -File -Filter 'LICENSE*'
+    $licenses = Get-ChildItem (Split-Path $crate.manifest_path) -File -Filter '*LICENSE*' | Sort-Object Name
     if (!$licenses) { throw "Missing license for $($crate.name)" }
     Add-Content $notices "`n$($crate.name) $($crate.version) - $($crate.license)"
     foreach ($file in $licenses) {
